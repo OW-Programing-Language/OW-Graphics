@@ -13,6 +13,7 @@ int owgfx_submit(const float *vertices, int count, int mode,
 int32_t owgfx_open(int32_t w, int32_t h, const char *title);
 int32_t owgfx_close(void);
 int32_t owgfx_poll(void);
+int32_t owgfx_frame_ms(void);
 int32_t owgfx_mouse_x(void);
 int32_t owgfx_mouse_y(void);
 int32_t owgfx_mouse_down(void);
