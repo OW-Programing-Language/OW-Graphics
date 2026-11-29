@@ -2,6 +2,7 @@
 extern fn owgfx_open(width int, height int, title string) -> int
 extern fn owgfx_close() -> int
 extern fn owgfx_poll() -> int
+extern fn owgfx_frame_ms() -> int
 extern fn owgfx_width() -> int
 extern fn owgfx_height() -> int
 extern fn owgfx_mouse_x() -> int
