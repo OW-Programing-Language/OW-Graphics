@@ -2,6 +2,8 @@
 #include <stdio.h>
 
 GLFWwindow *owgfx_window;
+static double last_frame;
+
 int32_t owgfx_open(int32_t w, int32_t h, const char *title) {
     if (owgfx_window || w < 1 || h < 1 || !title) return 0;
     if (!glfwInit()) return 0;
@@ -13,6 +15,7 @@ int32_t owgfx_open(int32_t w, int32_t h, const char *title) {
     if (!owgfx_window) { glfwTerminate(); return 0; }
     glfwMakeContextCurrent(owgfx_window);
     glfwSwapInterval(1);
+    last_frame = glfwGetTime();
     if (!owgfx_resources_open()) { owgfx_close(); return 0; }
     return 1;
 }
@@ -44,4 +47,15 @@ int32_t owgfx_mouse_y(void) {
 }
 int32_t owgfx_mouse_down(void) {
     return owgfx_window && glfwGetMouseButton(owgfx_window,GLFW_MOUSE_BUTTON_LEFT)==GLFW_PRESS;
+}
+
+int32_t owgfx_frame_ms(void) {
+    if (!owgfx_window) return 0;
+    double now = glfwGetTime();
+    double ms = (now - last_frame) * 1000.0;
+    if (ms < 0) { last_frame = now; return 0; }
+    if (ms > 250) { last_frame = now; return 250; }
+    int32_t elapsed = (int32_t)ms;
+    last_frame += elapsed / 1000.0;
+    return elapsed;
 }
