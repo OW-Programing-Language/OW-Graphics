@@ -1,6 +1,13 @@
 #ifndef OW_GRAPHICS_AOT_H
 #define OW_GRAPHICS_AOT_H
+#if defined(_WIN32)
+#include <GL/glew.h>
+#define GLFW_INCLUDE_NONE
+#elif defined(__APPLE__)
+#define GLFW_INCLUDE_GLCOREARB
+#else
 #define GL_GLEXT_PROTOTYPES
+#endif
 #include <GLFW/glfw3.h>
 #include <stdint.h>
 
