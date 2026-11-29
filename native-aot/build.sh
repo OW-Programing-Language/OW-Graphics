@@ -9,7 +9,11 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$(dirname "$3")"
 java -jar "$1" llvm "$2" "$tmp/main.ll"
-read -r -a flags <<< "$(pkg-config --cflags --libs glfw3 gl)"
+case "$(uname -s)" in
+  Darwin) read -r -a flags <<< "$(pkg-config --cflags --libs glfw3)"; flags+=(-framework OpenGL) ;;
+  MSYS*|MINGW*|UCRT*) read -r -a flags <<< "$(pkg-config --cflags --libs glfw3 glew)"; flags+=(-lopengl32) ;;
+  *) read -r -a flags <<< "$(pkg-config --cflags --libs glfw3 gl)" ;;
+esac
 clang -O2 "$tmp/main.ll" "$root/native-aot/window.c" \
   "$root/native-aot/shaders.c" "$root/native-aot/frame.c" \
   "$root/native-aot/primitives.c" "$root/native-aot/assets.c" \
