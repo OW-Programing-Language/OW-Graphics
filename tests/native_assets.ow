@@ -1,0 +1,42 @@
+import "../src/native/Skin.ow"
+
+main:
+  if: owgfx_open(320,240,"Native assets") == 0
+    return: 1
+  set mesh: owgfx_mesh_new(3,3)
+  call: owgfx_mesh_vertex(mesh,0,0-900,0-800,0,0,0)
+  call: owgfx_mesh_vertex(mesh,1,900,0-800,0,1000,0)
+  call: owgfx_mesh_vertex(mesh,2,0,900,0,500,1000)
+  call: owgfx_mesh_index(mesh,0,0)
+  call: owgfx_mesh_index(mesh,1,1)
+  call: owgfx_mesh_index(mesh,2,2)
+  set tex: owgfx_texture_new(2,2,16711680)
+  set mat: owgfx_material_new(tex,16777215)
+  if: owgfx_texture_destroy(tex) != 0
+    return: 1
+  call: owgfx_begin(0)
+  if: owgfx_mesh_draw(mesh,mat,0,0,0-2000,1000) == 0
+    return: 1
+  if: owgfx_pixel(160,120,16711680) == 0
+    return: 1
+  set i: 0
+  while: i < 3
+    if: owgfx_skin_vertex(mesh,i,500,4000,0,0,0,0,0,0,0) == 0
+      return: 1
+    set i: i+1
+  call: owgfx_begin(0)
+  call: owgfx_mesh_draw(mesh,mat,0,0,0-2000,1000)
+  if: owgfx_pixel(160,120,0) == 0
+    return: 1
+  call: owgfx_skin_reset(mesh)
+  call: owgfx_begin(0)
+  call: owgfx_mesh_draw(mesh,mat,0,0,0-2000,1000)
+  if: owgfx_pixel(160,120,16711680) == 0
+    return: 1
+  call: owgfx_material_destroy(mat)
+  call: owgfx_texture_destroy(tex)
+  call: owgfx_mesh_destroy(mesh)
+  if: owgfx_mesh_draw(mesh,mat,0,0,0-2000,1000) != 0
+    return: 1
+  call: owgfx_close()
+  print: "PASS: indexed texture and weighted skin framebuffer"
