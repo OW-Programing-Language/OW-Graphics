@@ -1,0 +1,12 @@
+import "Graphics.ow"
+
+extern fn owgfx_mesh_new(vertices int,indices int) -> int
+extern fn owgfx_mesh_vertex(mesh int,index int,x int,y int,z int,u int,v int) -> int
+extern fn owgfx_mesh_index(mesh int,index int,vertex int) -> int
+extern fn owgfx_mesh_destroy(mesh int) -> int
+extern fn owgfx_texture_new(width int,height int,rgb int) -> int
+extern fn owgfx_texture_pixel(texture int,x int,y int,rgb int,alpha int) -> int
+extern fn owgfx_texture_destroy(texture int) -> int
+extern fn owgfx_material_new(texture int,rgb int) -> int
+extern fn owgfx_material_destroy(material int) -> int
+extern fn owgfx_mesh_draw(mesh int,material int,x int,y int,z int,scale int) -> int
