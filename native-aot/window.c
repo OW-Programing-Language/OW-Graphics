@@ -1,4 +1,4 @@
-#include "graphics.h"
+#include "assets.h"
 #include <stdio.h>
 
 GLFWwindow *owgfx_window;
@@ -16,12 +16,13 @@ int32_t owgfx_open(int32_t w, int32_t h, const char *title) {
     glfwMakeContextCurrent(owgfx_window);
     glfwSwapInterval(1);
     last_frame = glfwGetTime();
-    if (!owgfx_resources_open()) { owgfx_close(); return 0; }
+    if (!owgfx_resources_open() || !owgfx_assets_open()) { owgfx_close(); return 0; }
     return 1;
 }
 int32_t owgfx_close(void) {
     if (owgfx_window) {
         glfwMakeContextCurrent(owgfx_window);
+        owgfx_assets_close();
         owgfx_resources_close();
         glfwDestroyWindow(owgfx_window);
         owgfx_window = NULL;
