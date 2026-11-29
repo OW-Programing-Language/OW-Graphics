@@ -10,4 +10,4 @@ dependencies:
   - name: flow
     repository: github
     path: OW-Programing-Language/flOW---OW-Modular-Framework
-    version: 6d91239698e88994ac6057ea46a176fe79394acb
+    version: 6d7efd17bc6823a3faec15b93291ec7c0b673dc4
