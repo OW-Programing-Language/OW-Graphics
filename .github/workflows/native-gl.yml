@@ -30,6 +30,8 @@ jobs:
           bash native-aot/build.sh ../ow-lang/target/OwIDE.jar tests/native_gl_smoke.ow target/native-gl-smoke
           xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./target/native-gl-smoke | tee target/native-gl.log
           grep -F 'PASS: native GLFW/OpenGL' target/native-gl.log
+          bash native-aot/build.sh ../ow-lang/target/OwIDE.jar tests/native_assets.ow target/native-assets
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./target/native-assets
           bash native-aot/build.sh ../ow-lang/target/OwIDE.jar examples/native_gl/main.ow target/native-gl
           ldd target/native-gl | tee target/native-deps.txt
           ! grep -Ei 'libjvm|libjava' target/native-deps.txt
