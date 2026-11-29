@@ -1,0 +1,28 @@
+import "../src/native/Graphics.ow"
+
+fn gfx_require(ok int) -> int:
+  if: ok == 0
+    call: owgfx_close()
+    return: 0
+  return: 1
+
+main:
+  if: owgfx_open(320,240,"Native GL smoke") == 0
+    return: 1
+  if: gfx_require(owgfx_begin(0)) == 0
+    return: 1
+  if: gfx_require(owgfx_cube(0,0,0-2000,450,16711680)) == 0
+    return: 1
+  if: gfx_require(owgfx_cube(0,0,0-3000,650,255)) == 0
+    return: 1
+  if: gfx_require(owgfx_pixel(160,120,16711680)) == 0
+    return: 1
+  if: gfx_require(owgfx_pixel(10,10,0)) == 0
+    return: 1
+  if: gfx_require(owgfx_rect(140,100,40,40,65280)) == 0
+    return: 1
+  if: gfx_require(owgfx_pixel(160,120,65280)) == 0
+    return: 1
+  call: owgfx_present()
+  call: owgfx_close()
+  print: "PASS: native GLFW/OpenGL depth and UI overlay"
