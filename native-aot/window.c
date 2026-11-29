@@ -14,6 +14,11 @@ int32_t owgfx_open(int32_t w, int32_t h, const char *title) {
     owgfx_window = glfwCreateWindow(w,h,title,NULL,NULL);
     if (!owgfx_window) { glfwTerminate(); return 0; }
     glfwMakeContextCurrent(owgfx_window);
+#ifdef _WIN32
+    glewExperimental=GL_TRUE;
+    if(glewInit()!=GLEW_OK){owgfx_close();return 0;}
+    glGetError(); /* GLEW may probe an unsupported legacy extension. */
+#endif
     glfwSwapInterval(1);
     last_frame = glfwGetTime();
     if (!owgfx_resources_open() || !owgfx_assets_open()) { owgfx_close(); return 0; }
