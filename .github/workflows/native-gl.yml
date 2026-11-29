@@ -1,0 +1,37 @@
+name: OW Graphics native GLFW
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+jobs:
+  native-gl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ow-graphics
+      - uses: actions/checkout@v4
+        with:
+          repository: OW-Programing-Language/ow-lang
+          ref: b1a5078e4a8fa6ca8837dcb3411974b834c68667
+          path: ow-lang
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: ow-lang/pom.xml
+      - run: mvn -B -q -f ow-lang/pom.xml -DskipTests package
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq clang libglfw3-dev libgl1-mesa-dev libgl1-mesa-dri xvfb
+      - name: Native compilation and Mesa framebuffer smoke
+        working-directory: ow-graphics
+        run: |
+          bash native-aot/build.sh ../ow-lang/target/OwIDE.jar tests/native_gl_smoke.ow target/native-gl-smoke
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./target/native-gl-smoke | tee target/native-gl.log
+          grep -F 'PASS: native GLFW/OpenGL' target/native-gl.log
+          bash native-aot/build.sh ../ow-lang/target/OwIDE.jar tests/native_assets.ow target/native-assets
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 ./target/native-assets
+          bash native-aot/build.sh ../ow-lang/target/OwIDE.jar examples/native_gl/main.ow target/native-gl
+          ldd target/native-gl | tee target/native-deps.txt
+          ! grep -Ei 'libjvm|libjava' target/native-deps.txt

@@ -1,0 +1,13 @@
+import "../../src/native/Graphics.ow"
+
+main:
+  if: owgfx_open(800,600,"OW Graphics / LLVM") == 0
+    return: 1
+  while: owgfx_poll() == 1
+    call: owgfx_begin(527380)
+    call: owgfx_cube(0-450,0,0-2400,500,3046784)
+    call: owgfx_cube(450,0,0-3100,650,3390888)
+    call: owgfx_rect(20,20,180,24,2059069)
+    call: owgfx_rect(20,20,120,24,3390888)
+    call: owgfx_present()
+  call: owgfx_close()

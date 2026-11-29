@@ -1,0 +1,3 @@
+import "Assets.ow"
+extern fn owgfx_skin_vertex(mesh int,index int,weight int,ax int,ay int,az int,aa int,bx int,by int,bz int,ba int) -> int
+extern fn owgfx_skin_reset(mesh int) -> int

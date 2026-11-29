@@ -1,0 +1,17 @@
+# Linux GLFW/OpenGL 3.3 native AOT subset, no Java at runtime.
+extern fn owgfx_open(width int, height int, title string) -> int
+extern fn owgfx_close() -> int
+extern fn owgfx_poll() -> int
+extern fn owgfx_frame_ms() -> int
+extern fn owgfx_width() -> int
+extern fn owgfx_height() -> int
+extern fn owgfx_mouse_x() -> int
+extern fn owgfx_mouse_y() -> int
+extern fn owgfx_mouse_down() -> int
+extern fn owgfx_begin(rgb int) -> int
+extern fn owgfx_rect(x int,y int,w int,h int,rgb int) -> int
+# Coordinates in milliworld units; camera looks down -Z.
+extern fn owgfx_cube(x int,y int,z int,scale int,rgb int) -> int
+extern fn owgfx_present() -> int
+# Test-only readback in physical framebuffer coordinates.
+extern fn owgfx_pixel(x int,y int,rgb int) -> int

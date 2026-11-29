@@ -1,0 +1,42 @@
+name: Native Graphics desktop builds
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ow-graphics
+      - uses: actions/checkout@v4
+        with:
+          repository: OW-Programing-Language/ow-lang
+          ref: b1a5078e4a8fa6ca8837dcb3411974b834c68667
+          path: ow-lang
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: mvn -B -q -f ow-lang/pom.xml -DskipTests package
+      - if: runner.os == 'macOS'
+        run: brew install glfw pkg-config
+      - if: runner.os == 'macOS'
+        working-directory: ow-graphics
+        run: bash native-aot/build.sh ../ow-lang/target/OwIDE.jar tests/native_assets.ow target/native-assets
+      - if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit
+          install: mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-glew mingw-w64-ucrt-x86_64-pkgconf
+      - if: runner.os == 'Windows'
+        shell: msys2 {0}
+        working-directory: ow-graphics
+        run: bash native-aot/build.sh ../ow-lang/target/OwIDE.jar tests/native_assets.ow target/native-assets.exe

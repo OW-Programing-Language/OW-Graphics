@@ -15,7 +15,7 @@ jobs:
         with:
           repository: OW-Programing-Language/ow-lang
           # Tested OW runtime; update deliberately after compatibility checks.
-          ref: e249975a4f835e7ad5378cf7f3633e059d8396b4
+          ref: b1a5078e4a8fa6ca8837dcb3411974b834c68667
           path: ow-lang
       - uses: actions/setup-java@v4
         with:
