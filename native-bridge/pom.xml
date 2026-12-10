@@ -35,6 +35,7 @@
     <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl</artifactId></dependency>
     <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-glfw</artifactId></dependency>
     <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-opengl</artifactId></dependency>
+    <dependency><groupId>org.lwjgl</groupId><artifactId>lwjgl-vulkan</artifactId></dependency>
     <dependency>
       <groupId>org.lwjgl</groupId><artifactId>lwjgl</artifactId>
       <classifier>${lwjgl.natives}</classifier><scope>runtime</scope>
